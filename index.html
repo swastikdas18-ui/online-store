@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaCart | Smart Shopping Platform</title>
+    <meta
+      name="description"
+      content="NovaCart is a modern shopping platform experience inspired by leading marketplaces, with live deals, product discovery, wishlists, and cart interactions."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <div class="promo-bar">
+        <p>Festival deals are live: up to 65% off electronics, fashion, and daily essentials.</p>
+        <a href="#catalog">Shop offers</a>
+      </div>
+
+      <header class="site-header">
+        <div class="header-top">
+          <a class="brand" href="#hero" aria-label="NovaCart home">
+            <span class="brand-mark">N</span>
+            <span class="brand-copy">
+              <strong>NovaCart</strong>
+              <small>Everything you need, delivered faster</small>
+            </span>
+          </a>
+
+          <form class="search-bar" role="search">
+            <label class="sr-only" for="site-search">Search products</label>
+            <input
+              id="site-search"
+              type="search"
+              placeholder="Search for phones, fashion, furniture, groceries..."
+              autocomplete="off"
+            />
+            <button type="submit">Search</button>
+          </form>
+
+          <div class="header-actions">
+            <button class="utility-button" type="button">
+              <span>Deliver to</span>
+              <strong>Kolkata 700001</strong>
+            </button>
+            <a class="utility-button admin-link" href="./admin.html">
+              <span>Manage</span>
+              <strong>Admin Dashboard</strong>
+            </a>
+            <button class="utility-button" type="button" data-open-wishlist>
+              Wishlist
+              <span class="count-pill" data-wishlist-count>0</span>
+            </button>
+            <button class="cart-button" type="button" data-open-cart>
+              Cart
+              <span class="count-pill" data-cart-count>0</span>
+            </button>
+          </div>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="site-nav"
+          >
+            Menu
+          </button>
+        </div>
+
+        <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+          <a href="#hero">Home</a>
+          <a href="#categories">Categories</a>
+          <a href="#flash-sale">Flash Sale</a>
+          <a href="#catalog">Catalog</a>
+          <a href="#experience">Why NovaCart</a>
+          <a href="./admin.html">Admin</a>
+          <a href="#footer">Support</a>
+        </nav>
+      </header>
+
+      <main>
+        <section id="hero" class="hero-section">
+          <div class="hero-copy" data-reveal>
+            <span class="eyebrow">Marketplace experience</span>
+            <h1>
+              Shop smarter with a storefront built for
+              <span>speed, trust, and real deals.</span>
+            </h1>
+            <p>
+              NovaCart combines the fast discovery of major shopping platforms with a
+              cleaner, more modern retail experience. Search products, compare deals,
+              save favorites, and build your cart in one place.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#catalog">Start shopping</a>
+              <a class="button button-secondary" href="#flash-sale">View live deals</a>
+            </div>
+
+            <div class="hero-metrics">
+              <article>
+                <strong>15K+</strong>
+                <span>Daily orders fulfilled</span>
+              </article>
+              <article>
+                <strong>220+</strong>
+                <span>Top brands onboarded</span>
+              </article>
+              <article>
+                <strong>4.8/5</strong>
+                <span>Average customer rating</span>
+              </article>
+            </div>
+          </div>
+
+          <aside class="hero-panel" data-reveal aria-live="polite"></aside>
+        </section>
+
+        <section class="trust-strip" aria-label="NovaCart services">
+          <article data-reveal>
+            <strong>Free delivery</strong>
+            <span>On orders above Rs. 999 in major cities</span>
+          </article>
+          <article data-reveal>
+            <strong>Easy returns</strong>
+            <span>7-day replacement and refund support</span>
+          </article>
+          <article data-reveal>
+            <strong>Secure checkout</strong>
+            <span>UPI, cards, net banking, wallet, and COD</span>
+          </article>
+          <article data-reveal>
+            <strong>Trusted sellers</strong>
+            <span>Verified ratings and delivery performance insights</span>
+          </article>
+        </section>
+
+        <section id="categories" class="section-block">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Popular categories</span>
+            <h2>Browse what customers are buying right now</h2>
+            <p>
+              Explore curated shopping lanes across electronics, fashion,
+              appliances, beauty, and grocery essentials.
+            </p>
+          </div>
+
+          <div class="category-grid" data-category-grid></div>
+        </section>
+
+        <section id="flash-sale" class="section-block flash-sale">
+          <div class="section-heading compact" data-reveal>
+            <span class="eyebrow">Flash sale</span>
+            <h2>Fast-moving offers closing soon</h2>
+            <p>
+              Keep an eye on the countdown and grab top-performing products before the
+              sale window ends.
+            </p>
+          </div>
+
+          <div class="flash-layout">
+            <aside class="countdown-card" data-reveal>
+              <p class="panel-label">Sale ends in</p>
+              <div class="countdown" aria-live="polite">
+                <div><strong data-days>00</strong><span>Days</span></div>
+                <div><strong data-hours>00</strong><span>Hours</span></div>
+                <div><strong data-minutes>00</strong><span>Minutes</span></div>
+                <div><strong data-seconds>00</strong><span>Seconds</span></div>
+              </div>
+              <p class="countdown-note">
+                Additional price drops unlock automatically as stock moves.
+              </p>
+              <a class="button button-primary wide" href="#catalog">Unlock deal picks</a>
+            </aside>
+
+            <div class="deal-grid" data-deal-grid></div>
+          </div>
+        </section>
+
+        <section id="catalog" class="section-block">
+          <div class="section-heading" data-reveal>
+            <span class="eyebrow">Product catalog</span>
+            <h2>Discover featured products across the store</h2>
+            <p>
+              Search by name, filter by department, and open quick views before adding
+              anything to your cart.
+            </p>
+          </div>
+
+          <div class="catalog-toolbar" data-reveal>
+            <div class="filter-chips" data-filter-chips></div>
+            <div class="catalog-status">
+              <strong data-results-count>0</strong>
+              <span>products available</span>
+            </div>
+          </div>
+
+          <div class="product-grid" data-product-grid></div>
+        </section>
+
+        <section id="experience" class="section-block experience-grid">
+          <article class="experience-card statement" data-reveal>
+            <span class="eyebrow">Why shoppers stay</span>
+            <h2>A marketplace flow that feels premium, not crowded.</h2>
+            <p>
+              Built like a modern shopping platform: strong search, curated product
+              cards, wishlist memory, responsive cart, and clear value cues at every
+              step.
+            </p>
+          </article>
+
+          <article class="experience-card" data-reveal>
+            <p class="panel-label">Same-day confidence</p>
+            <h3>Fast fulfillment dashboard</h3>
+            <p>
+              Delivery promises are surfaced early so buyers know what can reach them
+              today, tomorrow, or later in the week.
+            </p>
+          </article>
+
+          <article class="experience-card" data-reveal>
+            <p class="panel-label">Personalized feel</p>
+            <h3>Save products you love</h3>
+            <p>
+              Wishlists persist across refreshes, making it easy to come back and finish
+              a purchase later.
+            </p>
+          </article>
+
+          <article class="experience-card highlight" data-reveal>
+            <p class="panel-label">Trusted shopping</p>
+            <h3>Seller ratings, verified reviews, and secure checkout flows.</h3>
+            <ul class="feature-list">
+              <li>UPI, cards, wallet, and cash on delivery</li>
+              <li>Return support and replacement windows</li>
+              <li>Bank discounts and exchange eligibility</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section-block testimonial-band">
+          <div class="section-heading compact" data-reveal>
+            <span class="eyebrow">Customer voice</span>
+            <h2>Built to feel like a real shopping destination</h2>
+          </div>
+
+          <div class="testimonial-grid">
+            <article class="testimonial-card" data-reveal>
+              <p>
+                "The browsing flow feels clean and premium. I can find deals quickly
+                without losing track of what I saved."
+              </p>
+              <strong>Riya Sen</strong>
+              <span>Frequent electronics shopper</span>
+            </article>
+            <article class="testimonial-card" data-reveal>
+              <p>
+                "The category structure, countdown sale section, and cart summary make
+                it feel close to a real marketplace product."
+              </p>
+              <strong>Arjun Mehta</strong>
+              <span>Home and lifestyle buyer</span>
+            </article>
+            <article class="testimonial-card" data-reveal>
+              <p>
+                "Wishlist persistence is a nice touch. It makes the site feel more than
+                just a static UI."
+              </p>
+              <strong>Neha Kapoor</strong>
+              <span>Fashion and beauty customer</span>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer id="footer" class="site-footer">
+        <div class="footer-brand">
+          <a class="brand" href="#hero" aria-label="NovaCart home">
+            <span class="brand-mark">N</span>
+            <span class="brand-copy">
+              <strong>NovaCart</strong>
+              <small>Designed like a modern online marketplace</small>
+            </span>
+          </a>
+          <p>
+            A complete shopping platform-style website built with HTML, CSS, and
+            JavaScript for product discovery, deals, wishlist management, and cart
+            interactions.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h3>Shop</h3>
+            <a href="#categories">Categories</a>
+            <a href="#flash-sale">Flash Sale</a>
+            <a href="#catalog">Trending Products</a>
+          </div>
+          <div>
+            <h3>Support</h3>
+            <a href="#footer">Help Center</a>
+            <a href="#footer">Returns</a>
+            <a href="#footer">Track Orders</a>
+          </div>
+          <div>
+            <h3>Company</h3>
+            <a href="#experience">Why NovaCart</a>
+            <a href="#footer">Seller Program</a>
+            <a href="#footer">Privacy</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <aside class="cart-drawer" data-cart-drawer aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <p class="panel-label">Your cart</p>
+          <h2>Ready to checkout</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-cart aria-label="Close cart">
+          x
+        </button>
+      </div>
+
+      <div class="drawer-items" data-cart-items></div>
+
+      <div class="drawer-summary">
+        <div>
+          <span>Subtotal</span>
+          <strong data-cart-subtotal>Rs. 0</strong>
+        </div>
+        <div>
+          <span>Delivery</span>
+          <strong data-cart-shipping>Rs. 0</strong>
+        </div>
+        <div>
+          <span>Total</span>
+          <strong data-cart-total>Rs. 0</strong>
+        </div>
+        <button class="button button-primary wide" type="button">
+          Proceed to checkout
+        </button>
+      </div>
+    </aside>
+
+    <aside class="wishlist-drawer" data-wishlist-drawer aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <p class="panel-label">Wishlist</p>
+          <h2>Saved for later</h2>
+        </div>
+        <button
+          class="icon-button"
+          type="button"
+          data-close-wishlist
+          aria-label="Close wishlist"
+        >
+          x
+        </button>
+      </div>
+
+      <div class="drawer-items" data-wishlist-items></div>
+    </aside>
+
+    <div class="modal-backdrop" data-backdrop hidden></div>
+
+    <dialog class="quick-view" data-quick-view>
+      <button class="icon-button quick-close" type="button" data-close-quick-view>
+        x
+      </button>
+      <div class="quick-view-content" data-quick-view-content></div>
+    </dialog>
+
+    <script src="./catalog-data.js"></script>
+    <script src="./storefront.js"></script>
+  </body>
+</html>

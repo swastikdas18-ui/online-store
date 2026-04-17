@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaCart Admin | Catalog Manager</title>
+    <meta
+      name="description"
+      content="Manage NovaCart inventory, featured slots, product details, and images through a local admin dashboard."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body>
+    <div class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <p class="eyebrow">Catalog Control</p>
+          <h1>NovaCart Admin Dashboard</h1>
+          <p class="header-copy">
+            Manage items, images, featured placements, pricing, ratings, and stock details
+            for the storefront.
+          </p>
+        </div>
+        <div class="admin-header-actions">
+          <a class="ghost-button" href="./index.html">View Storefront</a>
+          <button class="ghost-button" type="button" data-reset-products>Reset Demo Catalog</button>
+        </div>
+      </header>
+
+      <main class="admin-layout">
+        <section class="panel summary-panel">
+          <div class="summary-grid">
+            <article class="summary-card">
+              <span>Total products</span>
+              <strong data-metric-products>0</strong>
+            </article>
+            <article class="summary-card">
+              <span>Categories</span>
+              <strong data-metric-categories>0</strong>
+            </article>
+            <article class="summary-card">
+              <span>Featured slots</span>
+              <strong data-metric-featured>0</strong>
+            </article>
+            <article class="summary-card">
+              <span>Low stock</span>
+              <strong data-metric-low-stock>0</strong>
+            </article>
+          </div>
+          <p class="panel-note">
+            Changes save in this browser using local storage. Open the storefront to see them
+            instantly after refresh.
+          </p>
+        </section>
+
+        <section class="panel editor-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Product editor</p>
+              <h2 data-form-title>Create a new product</h2>
+            </div>
+            <button class="ghost-button" type="button" data-clear-form>Clear form</button>
+          </div>
+
+          <form class="product-form" data-product-form>
+            <input type="hidden" name="id" />
+
+            <label>
+              Product name
+              <input name="name" type="text" placeholder="Enter product name" required />
+            </label>
+
+            <label>
+              Category
+              <select name="category" required></select>
+            </label>
+
+            <div class="form-grid two-up">
+              <label>
+                Price
+                <input name="price" type="number" min="1" step="1" required />
+              </label>
+              <label>
+                Original price
+                <input name="originalPrice" type="number" min="1" step="1" required />
+              </label>
+            </div>
+
+            <div class="form-grid three-up">
+              <label>
+                Rating
+                <input name="rating" type="number" min="1" max="5" step="0.1" required />
+              </label>
+              <label>
+                Reviews
+                <input name="reviews" type="number" min="0" step="1" required />
+              </label>
+              <label>
+                Featured slot
+                <select name="featured">
+                  <option value="none">None</option>
+                  <option value="hero">Hero</option>
+                  <option value="flash">Flash Sale</option>
+                  <option value="mini">Mini Feature</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="form-grid two-up">
+              <label>
+                Delivery
+                <input name="delivery" type="text" placeholder="Today / Tomorrow / 2 days" required />
+              </label>
+              <label>
+                Stock
+                <input name="stock" type="text" placeholder="In stock / Few left" required />
+              </label>
+            </div>
+
+            <label>
+              Highlight
+              <input name="highlight" type="text" placeholder="Short storefront highlight" required />
+            </label>
+
+            <label>
+              Description
+              <textarea name="description" rows="4" placeholder="Detailed product description" required></textarea>
+            </label>
+
+            <label>
+              Image source
+              <input
+                name="imageSrc"
+                type="text"
+                placeholder="./electronics1.avif or pasted data URL"
+                required
+              />
+            </label>
+
+            <label>
+              Image alt text
+              <input name="imageAlt" type="text" placeholder="Accessible image description" required />
+            </label>
+
+            <div class="form-grid two-up">
+              <label>
+                Gradient background
+                <input
+                  name="gradient"
+                  type="text"
+                  placeholder="linear-gradient(160deg, #15366d, #1b84ff)"
+                  required
+                />
+              </label>
+              <label>
+                Upload image
+                <input name="imageFile" type="file" accept="image/*" />
+              </label>
+            </div>
+
+            <div class="image-preview-card">
+              <span>Preview</span>
+              <img data-image-preview alt="Selected product preview" />
+            </div>
+
+            <div class="form-actions">
+              <button class="primary-button" type="submit" data-submit-button>Save product</button>
+              <button class="ghost-button" type="button" data-delete-current hidden>
+                Delete current product
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel inventory-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Inventory list</p>
+              <h2>All products</h2>
+            </div>
+            <div class="inventory-controls">
+              <input
+                class="inventory-search"
+                type="search"
+                placeholder="Search by product, category, or highlight"
+                data-search-products
+              />
+              <select data-filter-category></select>
+            </div>
+          </div>
+
+          <div class="inventory-grid" data-product-list></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./catalog-data.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>
